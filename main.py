@@ -30,9 +30,9 @@ def G(a,b,c,d,s):
    m=S[q][d]
    if not tt>>m&1:continue
    j=1;z=1<<m;e=cd|l<<5*ln
-   if not kg and l//4==cr:R.append((ln+1)<<103|1<<102|(cp|z)<<70|e|l<<106)
+   if not kg and l//4==cr:R.append((ln+1)<<111|1<<102|(cp|z)<<70|e|l<<106)
    else:C(l,e,ln+1,cp|z,oo&~z,tt&~z,dr,kg)
-  if not j and cp:R.append(ln<<103|cp<<70|cd|q<<106)
+  if not j and cp:R.append(ln<<111|cp<<70|cd|q<<106)
  z=u
  while z:
   x=z&-z;q=x.bit_length()-1;z^=x;k=w>>q&1
@@ -43,7 +43,7 @@ def G(a,b,c,d,s):
   x=z&-z;q=x.bit_length()-1;z^=x;k=w>>q&1
   for d in((0,1,2,3) if k else dr0):
    t=S[q][d]
-   if t>=0 and not o>>t&1:R.append(2<<103|(1 if not k and t//4==cr else 0)<<102|q|t<<5|t<<106)
+   if t>=0 and not o>>t&1:R.append(2<<111|(1 if not k and t//4==cr else 0)<<102|q|t<<5|t<<106)
  return R
 def V(a,b,c,d,s,mv):
  f=mv&31;t=mv>>106&31;p=mv>>70&0xFFFFFFFF;r=mv>>102&1
@@ -130,7 +130,7 @@ while 1:
  if not g or g.get("status")=="done":break
  while g.get("status")=="your_move":
   try:
-   a,b,c,d,s=L(g["position"]);m=R(a,b,c,d,s);v="".join(Y[m>>5*i&31] for i in range(m>>103))
+   a,b,c,d,s=L(g["position"]);m=R(a,b,c,d,s);v="".join(Y[m>>5*i&31] for i in range(m>>111))
    if v not in g["legal_moves"]:v=g["legal_moves"][0]
   except Exception:v=g["legal_moves"][0]
   h=Q("/move",{"game":g["game"],"move":v})
